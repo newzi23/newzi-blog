@@ -165,6 +165,18 @@ function main() {
     console.log(`[blog-sync] 更新 index.json（${index.length} 篇）`)
   }
 
+  // 分类与文章索引使用同一份元数据，避免启用分类后请求不存在的配置。
+  const categoriesFile = path.join(BLOGS_DIR, 'categories.json')
+  const categories = [...new Set(index
+    .filter(post => !post.hidden && typeof post.category === 'string' && post.category.trim())
+    .map(post => post.category))]
+  const nextCategories = JSON.stringify({ categories }, null, 2) + '\n'
+  const prevCategories = fs.existsSync(categoriesFile) ? fs.readFileSync(categoriesFile, 'utf8') : null
+  if (prevCategories !== nextCategories) {
+    fs.writeFileSync(categoriesFile, nextCategories)
+    console.log('[blog-sync] 更新 categories.json')
+  }
+
   // ---- 生成 Obsidian 用的文章索引 ----
   // 每篇文章的正文都叫 index.md，Obsidian 的文件列表/快速切换器按文件名显示，光看名字找不到东西，
   // 所以在这里生成一份可点击的索引，放在 blogs/ 下（同样由本脚本维护，不用手改）。

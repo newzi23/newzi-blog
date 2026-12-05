@@ -1,32 +1,29 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
 import blogIndex from '@/../public/blogs/index.json'
 import type { BlogIndexItem } from '@/app/blog/types'
 import { getSiteUrl } from '@/lib/site-url'
 
 export const dynamic = 'force-static'
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
 	const baseUrl = getSiteUrl()
+	const posts = blogIndex as BlogIndexItem[]
 
-	console.log(`[Sitemap] Generating for: ${baseUrl}`)
+	const postEntries: MetadataRoute.Sitemap = posts
+		.filter(post => post.slug && !post.hidden)
+		.map(post => ({
+			url: `${baseUrl}/blog/${encodeURIComponent(post.slug)}`,
+			changeFrequency: 'monthly',
+			priority: 0.8
+		}))
 
-	let posts: BlogIndexItem[] = blogIndex
-
-	const postEntries: MetadataRoute.Sitemap = posts.map(post => ({
-		url: `${baseUrl}/blog/${post.slug}`,
-		lastModified: post.date ? new Date(post.date) : new Date(),
+	// No modification date is recorded yet. Omit lastModified instead of
+	// presenting publication or build time as the last content update.
+	const staticEntries: MetadataRoute.Sitemap = ['', '/blog', '/about', '/projects', '/share', '/bloggers', '/pictures', '/snippets'].map(route => ({
+		url: `${baseUrl}${route}`,
 		changeFrequency: 'weekly',
-		priority: 0.8
+		priority: route === '' ? 1 : 0.6
 	}))
-
-	const staticEntries: MetadataRoute.Sitemap = [
-		{
-			url: baseUrl,
-			lastModified: new Date(),
-			changeFrequency: 'daily',
-			priority: 1
-		}
-	]
 
 	return [...staticEntries, ...postEntries]
 }

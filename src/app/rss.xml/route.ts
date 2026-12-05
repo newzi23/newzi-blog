@@ -5,6 +5,7 @@ import siteContent from '@/config/site-content.json'
 import blogIndex from '@/../public/blogs/index.json'
 import type { BlogIndexItem } from '@/app/blog/types'
 import { getSiteUrl } from '@/lib/site-url'
+import { parsePostDate } from '@/lib/post-date'
 
 // 与 sitemap.ts / Open Graph 共用同一套优先级（生产环境不需要设环境变量）
 const SITE_URL = getSiteUrl()
@@ -68,7 +69,7 @@ const serializeItem = (item: BlogIndexItem): string => {
 	const link = `${SITE_ORIGIN}/blog/${item.slug}`
 	const title = escapeXml(item.title || item.slug)
 	const description = wrapCdata(item.summary || '')
-	const pubDate = new Date(item.date).toUTCString()
+	const pubDate = parsePostDate(item.date)?.toUTCString()
 	const categories = (item.tags || [])
 		.filter(Boolean)
 		.map(tag => `<category>${escapeXml(tag)}</category>`)
@@ -82,7 +83,7 @@ const serializeItem = (item: BlogIndexItem): string => {
 			<link>${link}</link>
 			<guid isPermaLink="false">${escapeXml(link)}</guid>
 			<description>${description}</description>
-			<pubDate>${pubDate}</pubDate>
+			${pubDate ? `<pubDate>${pubDate}</pubDate>` : ''}
 			${categories}
 			${enclosure ?? ''}
 		</item>`.trim()
@@ -96,7 +97,7 @@ export function GET(): Response {
 	const description = siteContent.meta?.description || 'Latest updates from 2025 Blog'
 
 	const items = blogs
-		.filter(item => item?.slug)
+		.filter(item => item?.slug && !item.hidden)
 		.map(serializeItem)
 		.join('')
 

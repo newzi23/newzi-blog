@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Card from '@/components/card'
 import { useCenterStore } from '@/hooks/use-center'
 import { useConfigStore } from './stores/config-store'
@@ -12,12 +13,16 @@ dayjs.locale('zh-cn')
 export default function CalendarCard() {
 	const center = useCenterStore()
 	const { cardStyles, siteContent } = useConfigStore()
-	const now = dayjs()
-	const currentDate = now.date()
-	const firstDayOfMonth = now.startOf('month')
-	const firstDayWeekday = (firstDayOfMonth.day() + 6) % 7
-	const daysInMonth = now.daysInMonth()
-	const currentWeekday = (now.day() + 6) % 7
+	const [now, setNow] = useState<dayjs.Dayjs | null>(null)
+	useEffect(() => {
+		setNow(dayjs())
+		const timer = window.setInterval(() => setNow(dayjs()), 60_000)
+		return () => window.clearInterval(timer)
+	}, [])
+	const currentDate = now?.date()
+	const firstDayWeekday = now ? (now.startOf('month').day() + 6) % 7 : 0
+	const daysInMonth = now?.daysInMonth() ?? 0
+	const currentWeekday = now ? (now.day() + 6) % 7 : -1
 	const styles = cardStyles.calendarCard
 	const hiCardStyles = cardStyles.hiCard
 	const clockCardStyles = cardStyles.clockCard
@@ -40,7 +45,7 @@ export default function CalendarCard() {
 				)}
 
 				<h3 className='text-secondary text-sm'>
-					{now.format('YYYY/M/D')} {now.format('ddd')}
+					{now ? `${now.format('YYYY/M/D')} ${now.format('ddd')}` : '日历'}
 				</h3>
 				<ul className={cn('text-secondary mt-3 grid h-[206px] flex-1 grid-cols-7 gap-2 text-sm', (styles.height < 240 || styles.width < 240) && 'text-xs')}>
 					{new Array(7).fill(0).map((_, index) => {

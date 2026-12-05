@@ -1,8 +1,8 @@
 import '@/styles/globals.css'
 
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import type { CSSProperties } from 'react'
 import Layout from '@/layout'
-import Head from '@/layout/head'
 import siteContent from '@/config/site-content.json'
 import { getSiteUrl } from '@/lib/site-url'
 
@@ -12,6 +12,11 @@ const {
 } = siteContent
 
 const SITE_URL = getSiteUrl()
+
+export const viewport: Viewport = {
+	width: 'device-width',
+	initialScale: 1
+}
 
 export const metadata: Metadata = {
 	// metadataBase 让页面里的相对图片地址（如 /og-default.png）解析成绝对 URL，
@@ -23,6 +28,8 @@ export const metadata: Metadata = {
 		template: `%s | ${title}`
 	},
 	description,
+	icons: { icon: '/favicon.png' },
+	manifest: '/manifest.json',
 	alternates: {
 		canonical: '/',
 		// 让阅读器与浏览器能自动发现订阅源
@@ -36,7 +43,6 @@ export const metadata: Metadata = {
 		siteName: title,
 		title,
 		description,
-		url: SITE_URL,
 		images: [{ url: '/og-default.png', width: 1200, height: 630, alt: title }]
 	},
 	twitter: {
@@ -47,7 +53,7 @@ export const metadata: Metadata = {
 	}
 }
 
-const htmlStyle = {
+const htmlStyle: CSSProperties & Record<`--${string}`, string> = {
 	'--color-brand': theme.colorBrand,
 	'--color-primary': theme.colorPrimary,
 	'--color-secondary': theme.colorSecondary,
@@ -60,9 +66,7 @@ const htmlStyle = {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html lang='en' suppressHydrationWarning style={htmlStyle}>
-			<Head />
-
+		<html lang='zh-CN' suppressHydrationWarning style={htmlStyle}>
 			<body>
 				<script
 					dangerouslySetInnerHTML={{

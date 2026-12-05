@@ -46,7 +46,7 @@ export async function getInstallationId(jwt: string, owner: string, repo: string
 	return data.id
 }
 
-export async function createInstallationToken(jwt: string, installationId: number): Promise<string> {
+export async function createInstallationToken(jwt: string, installationId: number): Promise<{ token: string; expiresAt: string }> {
 	const res = await fetch(`${GH_API}/app/installations/${installationId}/access_tokens`, {
 		method: 'POST',
 		headers: {
@@ -59,7 +59,8 @@ export async function createInstallationToken(jwt: string, installationId: numbe
 	if (res.status === 422) handle422Error()
 	if (!res.ok) throw new Error(`create token failed: ${res.status}`)
 	const data = await res.json()
-	return data.token as string
+	if (typeof data.token !== 'string' || typeof data.expires_at !== 'string') throw new Error('安装令牌响应缺少有效期')
+	return { token: data.token, expiresAt: data.expires_at }
 }
 
 export async function getFileSha(token: string, owner: string, repo: string, path: string, branch: string): Promise<string | undefined> {

@@ -428,7 +428,7 @@ export default function BlogPage() {
 											</div>
 											<div
 												className={cn(
-													'flex-1 truncate text-sm font-medium transition-all',
+													'min-w-0 flex-1 text-sm leading-relaxed font-medium transition-all sm:truncate',
 													editMode ? null : 'group-hover:text-brand group-hover:translate-x-2'
 												)}>
 												{it.title || it.slug}

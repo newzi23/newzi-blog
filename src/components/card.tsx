@@ -1,10 +1,9 @@
 'use client'
 
-import { ANIMATION_DELAY } from '@/consts'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
-import { useEffect, useState } from 'react'
-import { useSize } from '@/hooks/use-size'
+import { type CSSProperties } from 'react'
+import { useEntrancePhase } from '@/components/entrance-screen'
 
 interface Props {
 	className?: string
@@ -17,32 +16,19 @@ interface Props {
 }
 
 export default function Card({ children, order, width, height, x, y, className }: Props) {
-	const { maxSM, init } = useSize()
-	let [show, setShow] = useState(false)
-	if (maxSM && init) order = 0
+	const phase = useEntrancePhase()
+	const reducedMotion = useReducedMotion()
 
-	useEffect(() => {
-		if (show) return
-		if (x === 0 && y === 0) return
-		setTimeout(
-			() => {
-				setShow(true)
-			},
-			order * ANIMATION_DELAY * 1000
-		)
-	}, [x, y, show])
-
-	if (show)
-		return (
-			<motion.div
-				className={cn('card squircle', className)}
-				initial={{ opacity: 0, scale: 0.6, left: x, top: y, width, height }}
-				animate={{ opacity: 1, scale: 1, left: x, top: y, width, height }}
-				whileHover={{ scale: 1.05 }}
-				whileTap={{ scale: 0.95 }}>
-				{children}
-			</motion.div>
-		)
-
-	return null
+	return (
+		<motion.div
+			className={cn('card squircle max-sm:max-w-[calc(100vw-2rem)]', phase === 'revealing' && !reducedMotion && 'entrance-card-reveal', className)}
+			style={{ '--entrance-card-delay': `${Math.min(Math.max(order, 0), 7) * 40}ms` } as CSSProperties}
+			initial={false}
+			animate={{ left: x, top: y, width, height }}
+			transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 280, damping: 30 }}
+			whileHover={reducedMotion ? undefined : { scale: 1.025 }}
+			whileTap={reducedMotion ? undefined : { scale: 0.985 }}>
+			{children}
+		</motion.div>
+	)
 }

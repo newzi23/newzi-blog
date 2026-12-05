@@ -18,7 +18,9 @@ const computeCenter = () => {
 	if (typeof window === 'undefined') {
 		return { x: 0, y: 0, width: 0, height: 0 }
 	}
-	const width = window.innerWidth
+	// innerWidth can grow to include overflowing content on mobile browsers.
+	// Anchor the layout to the actual viewport so old card positions cannot feed back into centering.
+	const width = document.documentElement.clientWidth || window.innerWidth
 	const height = window.innerHeight
 	return {
 		x: Math.floor(width / 2),

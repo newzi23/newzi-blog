@@ -1,6 +1,7 @@
 'use client'
 
 import useSWR from 'swr'
+import { useConfigStore } from '@/app/(home)/stores/config-store'
 
 export type CategoriesConfig = {
 	categories: string[]
@@ -22,7 +23,8 @@ const fetcher = async (url: string): Promise<CategoriesConfig> => {
 }
 
 export function useCategories() {
-	const { data, error, isLoading } = useSWR<CategoriesConfig>('/blogs/categories.json', fetcher, {
+	const enabled = useConfigStore(state => state.siteContent.enableCategories)
+	const { data, error, isLoading } = useSWR<CategoriesConfig>(enabled ? '/blogs/categories.json' : null, fetcher, {
 		revalidateOnFocus: false,
 		revalidateOnReconnect: true
 	})

@@ -1,6 +1,6 @@
 'use client'
 
-import type { SiteContent } from '../../stores/config-store'
+import { useConfigStore, type SiteContent } from '../../stores/config-store'
 import type { ArtImageUploads, BackgroundImageUploads, FileItem, SocialButtonImageUploads } from './types'
 import { FaviconAvatarUpload } from './favicon-avatar-upload'
 import { SiteMetaForm } from './site-meta-form'
@@ -41,6 +41,7 @@ export function SiteSettings({
 	socialButtonImageUploads,
 	setSocialButtonImageUploads
 }: SiteSettingsProps) {
+	const hatEnabled = useConfigStore(state => state.cardStyles.hatCard.enabled)
 	return (
 		<div className='space-y-6'>
 			<FaviconAvatarUpload faviconItem={faviconItem} setFaviconItem={setFaviconItem} avatarItem={avatarItem} setAvatarItem={setAvatarItem} />
@@ -126,7 +127,7 @@ export function SiteSettings({
 				</label>
 			</div>
 
-			<HatSection formData={formData} setFormData={setFormData} />
+			{hatEnabled && <HatSection formData={formData} setFormData={setFormData} />}
 		</div>
 	)
 }

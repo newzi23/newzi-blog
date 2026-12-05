@@ -10,16 +10,22 @@ const GITHUB_PEM_CACHE_KEY = 'p_info'
 function getTokenFromCache(): string | null {
 	if (typeof sessionStorage === 'undefined') return null
 	try {
-		return sessionStorage.getItem(GITHUB_TOKEN_CACHE_KEY)
+		const cached = sessionStorage.getItem(GITHUB_TOKEN_CACHE_KEY)
+		if (!cached) return null
+		const data: { token?: string; expiresAt?: string } = JSON.parse(cached)
+		// Refresh one minute early; old caches without an expiry are discarded.
+		if (data.token && data.expiresAt && Date.parse(data.expiresAt) > Date.now() + 60_000) return data.token
+		sessionStorage.removeItem(GITHUB_TOKEN_CACHE_KEY)
+		return null
 	} catch {
 		return null
 	}
 }
 
-function saveTokenToCache(token: string): void {
+function saveTokenToCache(value: { token: string; expiresAt: string }): void {
 	if (typeof sessionStorage === 'undefined') return
 	try {
-		sessionStorage.setItem(GITHUB_TOKEN_CACHE_KEY, token)
+		sessionStorage.setItem(GITHUB_TOKEN_CACHE_KEY, JSON.stringify(value))
 	} catch (error) {
 		console.error('Failed to save token to cache:', error)
 	}
@@ -105,5 +111,5 @@ export async function getAuthToken(): Promise<string> {
 
 	saveTokenToCache(token)
 
-	return token
+	return token.token
 }

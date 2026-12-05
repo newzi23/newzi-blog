@@ -16,7 +16,7 @@ Next.js 16 (App Router) + React + TypeScript + Tailwind
      也支持 Cloudflare Workers（opennextjs/cloudflare，见 wrangler.toml）
 ```
 
-内容全部是**静态文件**，由浏览器在运行时 fetch：
+内容全部保存在**静态文件**中。文章正文在构建时读取并渲染为 HTML，目录、代码高亮和公式一并生成；列表页和首页卡片仍读取生成的文章索引：
 
 | 路径 | 作用 |
 | --- | --- |
@@ -30,7 +30,7 @@ Next.js 16 (App Router) + React + TypeScript + Tailwind
 ## 写作流程（Obsidian）
 
 **核心约定：`index.md` 里的 YAML frontmatter 是文章元数据的唯一数据源。**
-`config.json` 和 `index.json` 都由 `scripts/blog-sync.mjs` 自动生成，不用手写、不要手改。
+`config.json`、`index.json` 和 `categories.json` 都由 `scripts/blog-sync.mjs` 自动生成，不用手写、不要手改。分类列表按文章索引顺序从公开文章的 `category` 字段去重生成。
 
 ### 一次性设置
 
@@ -91,7 +91,8 @@ cover: /blogs/arch-niri-setup/cover.webp
 ```bash
 pnpm install          # 用 pnpm，仓库锁文件是 pnpm-lock.yaml
 pnpm dev              # 自动同步 frontmatter → JSON，然后起 dev server（端口 2025）
-pnpm build            # 自动同步，然后生产构建
+pnpm build            # 自动同步，然后生产构建（包含 TypeScript 检查）
+pnpm typecheck        # 单独检查类型
 pnpm sync             # 只跑同步（一般不需要手动执行）
 ```
 
@@ -102,6 +103,14 @@ pnpm sync             # 只跑同步（一般不需要手动执行）
 ```bash
 export XDG_RUNTIME_DIR=/tmp/pnpm-run && mkdir -p "$XDG_RUNTIME_DIR"
 ```
+
+## 首页进场动画
+
+首页首次访问会播放双层方框翻转、头像与站名浮现、细线展开和卡片入场。约 2.7 秒后开始退场，
+可点「进入博客」或按 Esc 跳过；同一标签页后续访问首页不重复播放。
+系统开启「减少动态效果」时直接进入页面，直接访问文章也不会播放。
+动画只在客户端挂载，页面内容保留在它下面；JavaScript 不可用时不会出现遮罩。
+样式在 `src/styles/entrance.css`，时序与会话逻辑在 `src/components/entrance-screen.tsx`。
 
 ## 部署（Vercel）
 
@@ -154,10 +163,8 @@ export XDG_RUNTIME_DIR=/tmp/pnpm-run && mkdir -p "$XDG_RUNTIME_DIR"
 13. **补齐 Open Graph 分享卡片**：
     - `layout.tsx` 加 `metadataBase`、标题模板（`%s | 站名`）、`og:image`、`twitter:card`、
       `alternates.types` 指向 `/rss.xml`；新增默认分享图 `public/og-default.png`（1200×630）。
-    - **文章页拆成「服务端壳 + 客户端组件」**：`blog/[id]/page.tsx` 原本整个是 `'use client'`，
-      而客户端组件不能导出 `metadata`，导致每篇文章分享出去只有站点级标题、没有文章标题和封面。
-      现在 `page.tsx` 用构建期导入的 `blogs/index.json` 生成每篇独立的
-      `title/description/canonical/og:image(该篇封面)`，原客户端代码原样移到 `blog-client.tsx`。
+    - **文章页在服务端预渲染**：`blog/[id]/page.tsx` 读取仓库 Markdown，生成完整正文、目录和独立的
+      `title/description/canonical/og:image`；`blog-client.tsx` 仅保留认证和删除后的交互，正文不再依赖运行时请求。
 14. **RSS 入口**：首页社交按钮加了一项（`type: "link"`，值 `/rss.xml`），并在 head 里加了
     `rel="alternate" type="application/rss+xml"` 供阅读器自动发现。
 
@@ -179,10 +186,12 @@ export XDG_RUNTIME_DIR=/tmp/pnpm-run && mkdir -p "$XDG_RUNTIME_DIR"
    但 Vercel 上线后显示为**空白圆圈**（服务端 `/_next/image` 端点各宽度都返回 200、
    图片内容也验证正确，浏览器就是不显示）。改用普通 `<img>` 后恢复正常。
    同时头像文件已从 512×512 PNG（110KB）压到 256×256 调色板 PNG（11KB）。
-7. **文章正文是客户端渲染 + 动态加载 shiki，首屏会先显示「加载中」。**
-   实测（从国内经代理访问 Vercel）：文章页 HTML ~1.4s、正文 md ~2.0s，首屏还要拉约 310KB 的
-   JS chunk，每个请求 1.4–2.5s，所以文章页第一屏可能要等十秒上下。这是上游架构的固有特征
-   （`loadBlog` 运行时 fetch + `renderMarkdown` 动态 import shiki），不是配置问题。
+7. **文章正文已改为构建期预渲染**：直接访问文章即可取得包含正文的 HTML，代码高亮与公式也在构建期完成。
+   浏览器只负责图片灯箱、代码复制等交互；未知或隐藏的文章 slug 返回真正的 404。
+   无时区的 frontmatter 日期按 `Asia/Shanghai` 解释，文章日期、Open Graph 和 RSS 不受构建机器时区影响。
+   日期缺失或无法解析时省略日期及发布时间元数据，文章仍可正常构建。
+   渲染后的 HTML 统一按允许列表净化，保留表格、代码高亮和公式，移除脚本、iframe、事件属性及危险链接。
+   原作者帽子素材已移除；帽子卡片关闭时，设置面板不加载对应的素材预览。
 8. `public/blogs/index.json` 会被 `sitemap.ts` 和 `rss.xml/route.ts` 在**构建期直接 import**，
    所以这个文件必须存在，否则构建会失败（`Module not found: Can't resolve '@/../public/blogs/index.json'`）。
    `pnpm build` 会先跑同步脚本生成它；全新克隆后想手动构建，先跑一次 `pnpm sync`。

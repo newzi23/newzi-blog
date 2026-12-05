@@ -9,6 +9,8 @@ import { useSize, useSizeInit } from '@/hooks/use-size'
 import { useConfigStore } from '@/app/(home)/stores/config-store'
 import { ScrollTopButton } from '@/components/scroll-top-button'
 import MusicCard from '@/components/music-card'
+import { EntranceProvider } from '@/components/entrance-screen'
+import '@/styles/entrance.css'
 
 export default function Layout({ children }: PropsWithChildren) {
 	useCenterInit()
@@ -22,7 +24,7 @@ export default function Layout({ children }: PropsWithChildren) {
 		currentBackgroundImageId && currentBackgroundImageId.trim() ? backgroundImages.find(item => item.id === currentBackgroundImageId) : null
 
 	return (
-		<>
+		<EntranceProvider>
 			<Toaster
 				position='bottom-right'
 				richColors
@@ -60,6 +62,6 @@ export default function Layout({ children }: PropsWithChildren) {
 			</main>
 
 			{maxSM && init && <ScrollTopButton className='bg-brand/20 fixed right-6 bottom-8 z-50 shadow-md' />}
-		</>
+		</EntranceProvider>
 	)
 }

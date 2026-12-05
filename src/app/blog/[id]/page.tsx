@@ -1,61 +1,68 @@
 import type { Metadata } from 'next'
-import blogIndex from '@/../public/blogs/index.json'
-import type { BlogIndexItem } from '@/app/blog/types'
+import { notFound } from 'next/navigation'
 import { absoluteUrl, getSiteUrl } from '@/lib/site-url'
-import BlogClient from './blog-client'
+import { getPost, publicPosts } from '@/lib/posts.server'
+import { ArticleContent } from '@/components/article-content'
+import { ArticleSummary } from '@/components/article-summary'
+import { parsePostDate } from '@/lib/post-date'
+import { BlogSidebar } from '@/components/blog-sidebar'
+import BlogInteractions from './blog-client'
 
-/**
- * 文章详情页拆成「服务端壳 + 客户端组件」两层。
- *
- * 原因：页面内容需要在浏览器里渲染（运行时 fetch markdown + 动态加载 shiki），原本整个
- * page.tsx 是 'use client'，而客户端组件**不能导出 metadata** —— 结果每篇文章分享出去
- * 都只有站点级的标题/描述，看不到文章标题和封面。
- *
- * 现在由这一层（服务端）用构建期导入的索引生成每篇独立的 title / description / og:image，
- * 渲染仍交给原来的客户端组件，行为完全不变。
- */
-const posts = blogIndex as BlogIndexItem[]
-
-function findPost(slug: string): BlogIndexItem | undefined {
-	const decoded = decodeURIComponent(slug)
-	return posts.find(p => p.slug === decoded)
+export const dynamicParams = false
+export function generateStaticParams() {
+	return publicPosts.map(post => ({ id: post.slug }))
 }
 
 type PageProps = { params: Promise<{ id: string }> }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
 	const { id } = await params
-	const post = findPost(id)
-
-	if (!post) {
-		return { title: '文章不存在' }
-	}
-
-	const url = `${getSiteUrl()}/blog/${post.slug}`
+	const post = await getPost(id)
+	if (!post) notFound()
+	const url = `${getSiteUrl()}/blog/${encodeURIComponent(post.slug)}`
 	const image = absoluteUrl(post.cover) || absoluteUrl('/og-default.png')
 	const description = post.summary || post.title
-
 	return {
 		title: post.title,
 		description,
 		alternates: { canonical: url },
 		openGraph: {
-			type: 'article',
-			title: post.title,
-			description,
-			url,
-			images: image ? [{ url: image, width: 1200, height: 630, alt: post.title }] : undefined,
-			tags: post.tags
+			type: 'article', title: post.title, description, url,
+			images: image ? [{ url: image, alt: post.title }] : undefined,
+			tags: post.tags,
+			publishedTime: parsePostDate(post.date)?.toISOString()
 		},
-		twitter: {
-			card: 'summary_large_image',
-			title: post.title,
-			description,
-			images: image ? [image] : undefined
-		}
+		twitter: { card: 'summary_large_image', title: post.title, description, images: image ? [image] : undefined }
 	}
 }
 
-export default function Page() {
-	return <BlogClient />
+export default async function Page({ params }: PageProps) {
+	const { id } = await params
+	const post = await getPost(id)
+	if (!post) notFound()
+	const publishedDate = parsePostDate(post.date)
+	const date = publishedDate ? new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Shanghai' }).format(publishedDate) : null
+	return (
+		<div className='mx-auto flex max-w-[1140px] justify-center gap-6 px-6 pt-28 pb-12 max-sm:px-3'>
+			<article className='card bg-article static min-w-0 flex-1 rounded-2xl p-8 max-sm:p-5'>
+				<header>
+					<h1 className='text-center text-2xl leading-snug font-semibold text-balance'>{post.title}</h1>
+					<div className='text-secondary mt-4 flex flex-wrap justify-center gap-3 text-sm'>{post.tags.map(tag => <span key={tag}>#{tag}</span>)}</div>
+					{date && <time dateTime={publishedDate!.toISOString()} className='text-secondary mt-3 block text-center text-sm'>{date}</time>}
+					{post.summary && <ArticleSummary summary={post.summary} />}
+				</header>
+				{post.toc.length > 0 && (
+					<details className='my-6 rounded-xl border bg-white/30 p-4 sm:hidden'>
+						<summary className='cursor-pointer text-sm font-medium'>文章目录 · {post.toc.length} 节</summary>
+						<nav aria-label='文章目录' className='mt-3 max-h-72 space-y-3 overflow-auto text-sm'>
+							{post.toc.map(item => <a key={item.id} href={`#${item.id}`} className='hover:text-brand block leading-relaxed' style={{ paddingLeft: Math.max(0, item.level - 2) * 12 }}>{item.text}</a>)}
+						</nav>
+					</details>
+				)}
+				<div className='prose mt-6 max-w-none cursor-text'><ArticleContent html={post.html} /></div>
+			</article>
+			<BlogSidebar cover={post.cover} summary={post.summary} toc={post.toc} slug={post.slug} />
+			<BlogInteractions slug={post.slug} />
+		</div>
+	)
 }

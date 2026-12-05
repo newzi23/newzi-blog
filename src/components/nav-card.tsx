@@ -56,7 +56,7 @@ const list = [
 	}
 ]
 
-const extraSize = 8
+const extraSize = 2
 
 export default function NavCard() {
 	const pathname = usePathname()
@@ -69,7 +69,7 @@ export default function NavCard() {
 	const hiCardStyles = cardStyles.hiCard
 
 	const activeIndex = useMemo(() => {
-		const index = list.findIndex(item => pathname === item.href)
+		const index = list.findIndex(item => pathname === item.href || pathname.startsWith(`${item.href}/`))
 		return index >= 0 ? index : undefined
 	}, [pathname])
 
@@ -84,7 +84,7 @@ export default function NavCard() {
 	}, [pathname])
 	if (maxSM) form = 'icons'
 
-	const itemHeight = form === 'full' ? 52 : 28
+	const itemHeight = form === 'full' ? 52 : 40
 
 	let position = useMemo(() => {
 		if (form === 'full') {
@@ -101,9 +101,10 @@ export default function NavCard() {
 
 	const size = useMemo(() => {
 		if (form === 'mini') return { width: 64, height: 64 }
-		else if (form === 'icons') return { width: 340, height: 64 }
+		else if (form === 'icons') return { width: Math.min(340, Math.max(0, (center.width || 372) - 32)), height: 64 }
 		else return { width: styles.width, height: styles.height }
-	}, [form, styles])
+	}, [form, styles, center.width])
+	const iconGap = Math.max(0, (size.width - 24 - 40 - list.length * itemHeight) / list.length)
 
 	useEffect(() => {
 		if (form === 'icons' && activeIndex !== undefined && hoveredIndex !== activeIndex) {
@@ -118,73 +119,86 @@ export default function NavCard() {
 
 	if (show)
 		return (
-			<HomeDraggableLayer cardKey='navCard' x={position.x} y={position.y} width={styles.width} height={styles.height}>
-				<Card
-					order={styles.order}
-					width={size.width}
-					height={size.height}
-					x={position.x}
-					y={position.y}
-					className={clsx(form != 'full' && 'overflow-hidden', form === 'mini' && 'p-3', form === 'icons' && 'flex items-center gap-6 p-3')}>
-					{form === 'full' && siteContent.enableChristmas && (
-						<>
-							<img
-								src='/images/christmas/snow-4.webp'
-								alt='Christmas decoration'
-								className='pointer-events-none absolute'
-								style={{ width: 160, left: -18, top: -20, opacity: 0.9 }}
-							/>
-						</>
-					)}
-
-					<Link className='flex items-center gap-3' href='/'>
-						<img src='/images/avatar.png' alt='avatar' width={40} height={40} style={{ boxShadow: ' 0 12px 20px -5px #E2D9CE' }} className='rounded-full' />
-						{form === 'full' && <span className='font-averia mt-1 text-2xl leading-none font-medium'>{siteContent.meta.title}</span>}
-					</Link>
-
-					{(form === 'full' || form === 'icons') && (
-						<>
-							{form !== 'icons' && <div className='text-secondary mt-6 text-sm uppercase'>General</div>}
-
-							<div className={cn('relative mt-2 space-y-2', form === 'icons' && 'mt-0 flex items-center gap-6 space-y-0')}>
-								<motion.div
-									className='absolute max-w-[230px] rounded-full border'
-									layoutId='nav-hover'
-									initial={false}
-									animate={
-										form === 'icons'
-											? {
-													left: hoveredIndex * (itemHeight + 24) - extraSize,
-													top: -extraSize,
-													width: itemHeight + extraSize * 2,
-													height: itemHeight + extraSize * 2
-												}
-											: { top: hoveredIndex * (itemHeight + 8), left: 0, width: '100%', height: itemHeight }
-									}
-									transition={{
-										type: 'spring',
-										stiffness: 400,
-										damping: 30
-									}}
-									style={{ backgroundImage: 'linear-gradient(to right bottom, var(--color-border) 60%, var(--color-card) 100%)' }}
+			<nav aria-label='主导航'>
+				<HomeDraggableLayer cardKey='navCard' x={position.x} y={position.y} width={styles.width} height={styles.height}>
+					<Card
+						order={styles.order}
+						width={size.width}
+						height={size.height}
+						x={position.x}
+						y={position.y}
+						className={clsx(form != 'full' && 'overflow-hidden', form === 'mini' && 'p-3', form === 'icons' && 'flex items-center p-3')}>
+						{form === 'full' && siteContent.enableChristmas && (
+							<>
+								<img
+									src='/images/christmas/snow-4.webp'
+									alt='Christmas decoration'
+									className='pointer-events-none absolute'
+									style={{ width: 160, left: -18, top: -20, opacity: 0.9 }}
 								/>
+							</>
+						)}
 
-								{list.map((item, index) => (
-									<Link
-										key={item.href}
-										href={item.href}
-										className={cn('text-secondary text-md relative z-10 flex items-center gap-3 rounded-full px-5 py-3', form === 'icons' && 'p-0')}
-										onMouseEnter={() => setHoveredIndex(index)}>
-										<div className='flex h-7 w-7 items-center justify-center'>
-											{hoveredIndex == index ? <item.iconActive className='text-brand absolute h-7 w-7' /> : <item.icon className='absolute h-7 w-7' />}
-										</div>
-										{form !== 'icons' && <span className={clsx(index == hoveredIndex && 'text-primary font-medium')}>{item.label}</span>}
-									</Link>
-								))}
-							</div>
-						</>
-					)}
-				</Card>
-			</HomeDraggableLayer>
+						<Link
+							className='flex shrink-0 items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+							href='/'
+							aria-label={`${siteContent.meta.title} 首页`}
+							aria-current={pathname === '/' ? 'page' : undefined}
+							style={form === 'icons' ? { marginRight: iconGap } : undefined}>
+							<img src='/images/avatar.png' alt='' width={40} height={40} style={{ boxShadow: ' 0 12px 20px -5px #E2D9CE' }} className='rounded-full' />
+							{form === 'full' && <span className='font-averia mt-1 text-2xl leading-none font-medium'>{siteContent.meta.title}</span>}
+						</Link>
+
+						{(form === 'full' || form === 'icons') && (
+							<>
+								{form !== 'icons' && <div className='text-secondary mt-6 text-sm uppercase'>General</div>}
+
+								<div
+									className={cn('relative mt-2 space-y-2', form === 'icons' && 'mt-0 flex items-center space-y-0')}
+									style={form === 'icons' ? { gap: iconGap } : undefined}>
+									<motion.div
+										aria-hidden='true'
+										className='pointer-events-none absolute max-w-[230px] rounded-full border'
+										layoutId='nav-hover'
+										initial={false}
+										animate={
+											form === 'icons'
+												? {
+														left: hoveredIndex * (itemHeight + iconGap) - extraSize,
+														top: -extraSize,
+														width: itemHeight + extraSize * 2,
+														height: itemHeight + extraSize * 2
+													}
+												: { top: hoveredIndex * (itemHeight + 8), left: 0, width: '100%', height: itemHeight }
+										}
+										transition={{
+											type: 'spring',
+											stiffness: 400,
+											damping: 30
+										}}
+										style={{ backgroundImage: 'linear-gradient(to right bottom, var(--color-border) 60%, var(--color-card) 100%)' }}
+									/>
+
+									{list.map((item, index) => (
+										<Link
+											key={item.href}
+											href={item.href}
+											aria-label={item.label}
+											aria-current={pathname === item.href ? 'page' : activeIndex === index ? 'location' : undefined}
+											className={cn('text-secondary text-md relative z-10 flex items-center gap-3 rounded-full px-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand', form === 'icons' && 'h-10 w-10 shrink-0 justify-center p-0')}
+											onFocus={() => setHoveredIndex(index)}
+											onMouseEnter={() => setHoveredIndex(index)}>
+											<div aria-hidden='true' className='flex h-7 w-7 items-center justify-center'>
+												{hoveredIndex == index ? <item.iconActive className='text-brand absolute h-7 w-7' /> : <item.icon className='absolute h-7 w-7' />}
+											</div>
+											{form !== 'icons' && <span className={clsx(index == hoveredIndex && 'text-primary font-medium')}>{item.label}</span>}
+										</Link>
+									))}
+								</div>
+							</>
+						)}
+					</Card>
+				</HomeDraggableLayer>
+			</nav>
 		)
 }

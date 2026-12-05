@@ -1,0 +1,10 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+# @node-minify/terser pins 5.46.0; retain the Terser 5 API with its security patch.
+overrides:
+  '@node-minify/terser@10.5.0>terser': 5.51.4
+minimumReleaseAgeExclude:
+  - '@opennextjs/aws@4.2.2'
+  - '@opennextjs/cloudflare@1.20.20'

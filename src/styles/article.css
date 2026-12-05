@@ -5,7 +5,7 @@
 	letter-spacing: 0.03em;
 	font-size: 15px;
 	width: 100%;
-	overflow: hidden;
+	overflow-wrap: anywhere;
 }
 
 /* Headings */
@@ -182,7 +182,7 @@
 
 /* Images */
 .prose img {
-	max-width: 40%;
+	max-width: 100%;
 	margin: 1.5em auto;
 	height: auto;
 	border-radius: 12px;
@@ -206,6 +206,16 @@
 	border-top: 1px solid rgba(0, 0, 0, 0.08);
 	margin: 1.5em 0;
 }
+
+/* Tables scroll independently on narrow screens. */
+.article-table-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	margin: 1em 0;
+	border-radius: 8px;
+}
+.article-table-scroll table { margin: 0; }
 
 /* Tables */
 .prose table {

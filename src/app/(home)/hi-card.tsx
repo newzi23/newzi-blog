@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useCenterStore } from '@/hooks/use-center'
 import Card from '@/components/card'
 import { useConfigStore } from './stores/config-store'
@@ -20,7 +21,13 @@ function getGreeting() {
 export default function HiCard() {
 	const center = useCenterStore()
 	const { cardStyles, siteContent } = useConfigStore()
-	const greeting = getGreeting()
+	const [greeting, setGreeting] = useState('Hello')
+	useEffect(() => {
+		const update = () => setGreeting(getGreeting())
+		update()
+		const timer = window.setInterval(update, 60_000)
+		return () => window.clearInterval(timer)
+	}, [])
 	const styles = cardStyles.hiCard
 	const username = siteContent.meta.username || 'Suni'
 
