@@ -64,7 +64,7 @@ export function ProjectCard({ project, isEditMode = false, onUpdate, onDelete }:
 
 	return (
 		<motion.div
-			initial={{ opacity: 0, scale: 0.9 }}
+			initial={false}
 			{...(maxSM ? { animate: { opacity: 1, scale: 1 } } : { whileInView: { opacity: 1, scale: 1 } })}
 			className='card relative flex flex-col gap-4'>
 			{isEditMode && (

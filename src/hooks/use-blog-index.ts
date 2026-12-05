@@ -16,11 +16,12 @@ const fetcher = async (url: string) => {
 	return Array.isArray(data) ? data : []
 }
 
-export function useBlogIndex() {
+export function useBlogIndex(initialItems?: BlogIndexItem[]) {
 	const { isAuth } = useAuthStore()
-	const { data, error, isLoading } = useSWR<BlogIndexItem[]>('/blogs/index.json', fetcher, {
+	const { data, error, isLoading, mutate } = useSWR<BlogIndexItem[]>('/blogs/index.json', fetcher, {
 		revalidateOnFocus: false,
-		revalidateOnReconnect: true
+		revalidateOnReconnect: true,
+		...(initialItems ? { fallbackData: initialItems.filter(item => !item.hidden) } : {})
 	})
 
 	let result = data || []
@@ -30,15 +31,16 @@ export function useBlogIndex() {
 
 	return {
 		items: result,
-		loading: isLoading,
-		error
+		loading: isLoading && data === undefined,
+		error,
+		retry: () => mutate()
 	}
 }
 
 export function useLatestBlog() {
 	const { items, loading, error } = useBlogIndex()
 
-	const latestBlog = items.length > 0 ? items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0] : null
+	const latestBlog = items.length > 0 ? [...items].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0] : null
 
 	return {
 		blog: latestBlog,

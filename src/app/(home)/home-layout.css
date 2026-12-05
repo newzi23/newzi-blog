@@ -1,0 +1,82 @@
+/* Keep the wide-screen floating composition; use real layout before viewport
+   initialization and on tablets so server-rendered articles are always visible. */
+.home-slot {
+	display: contents;
+}
+
+.home-cards[data-flow-layout='true'] {
+	display: grid;
+	grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+	align-items: start;
+	gap: 24px;
+	width: min(100%, 1040px);
+	margin-inline: auto;
+	padding: 112px 24px 64px;
+	box-sizing: border-box;
+}
+
+.home-cards[data-flow-layout='true'] > .home-slot {
+	display: block;
+	min-width: 0;
+}
+
+.home-cards[data-flow-layout='true'] > .home-slot:empty {
+	display: none;
+}
+
+.home-cards[data-flow-layout='true'] > .home-slot > * {
+	position: relative !important;
+	left: auto !important;
+	top: auto !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box;
+}
+
+.home-cards[data-flow-layout='true'] .home-profile {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.home-cards[data-flow-layout='true'] .home-articles {
+	grid-column: 2;
+	grid-row: 1 / span 3;
+}
+
+.home-cards[data-flow-layout='true'] .home-social {
+	grid-column: 1;
+	grid-row: 2;
+}
+
+.home-cards[data-flow-layout='true'] .home-social > * > * {
+	position: static;
+	width: 100% !important;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.home-cards[data-flow-layout='true'] .home-clock {
+	grid-column: 1;
+	grid-row: 3;
+}
+
+@media (max-width: 799px) {
+	.home-cards[data-flow-layout='true'] {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 560px;
+		padding-inline: 16px;
+	}
+
+	.home-cards[data-flow-layout='true'] > .home-slot {
+		grid-column: auto;
+		grid-row: auto;
+	}
+
+	.home-cards[data-flow-layout='true'] .home-profile { order: 0; }
+	.home-cards[data-flow-layout='true'] .home-social { order: 1; }
+	.home-cards[data-flow-layout='true'] .home-articles { order: 2; }
+	.home-cards[data-flow-layout='true'] .home-clock { order: 3; }
+	.home-cards[data-flow-layout='true'] .home-calendar { order: 4; }
+	.home-cards[data-flow-layout='true'] .home-art,
+	.home-cards[data-flow-layout='true'] .home-share { order: 5; }
+}

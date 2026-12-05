@@ -9,7 +9,7 @@ export function ArticleContent({ html }: { html: string }) {
 		replace(node) {
 			if (!(node instanceof Element)) return
 			if (node.name === 'img') {
-				return <MarkdownImage src={node.attribs.src} alt={node.attribs.alt} title={node.attribs.title} />
+				return <MarkdownImage src={node.attribs.src} alt={node.attribs.alt} title={node.attribs.title} width={node.attribs.width ? Number(node.attribs.width) : undefined} height={node.attribs.height ? Number(node.attribs.height) : undefined} />
 			}
 			if (node.name === 'pre' && 'data-code' in node.attribs) {
 				return <CodeBlock code={node.attribs['data-code']}><pre className={node.attribs.class}>{domToReact(node.children as Parameters<typeof domToReact>[0])}</pre></CodeBlock>

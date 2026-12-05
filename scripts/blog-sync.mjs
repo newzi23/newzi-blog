@@ -122,7 +122,9 @@ function main() {
 
     if (parsed) {
       const { data } = parsed
-      // frontmatter 覆盖 config.json；未写的字段沿用 config.json
+      // 有 frontmatter 时只使用这一份来源；删除字段也必须同步到生成物。
+      // 只有不含 frontmatter 的旧文章才沿用历史 config.json。
+      config = {}
       for (const [k, v] of Object.entries(data)) {
         if (SKIP_KEYS.has(k)) continue
         config[k] = v
@@ -150,6 +152,8 @@ function main() {
       title: config.title,
       tags: config.tags || [],
       date: config.date || '',
+      updated: config.updated,
+      environment: config.environment,
       summary: config.summary,
       cover: config.cover,
       hidden: config.hidden || false,

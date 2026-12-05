@@ -14,7 +14,7 @@ cover: /blogs/hello-blog/cover.webp
 hidden: false
 ---
 
-> **注**：这篇写于本站的 Hexo 时期。博客后来已经整体迁移到 Next.js 方案，文中的 Hexo/Butterfly/GitHub Pages 流程已不再使用，仅作留档。
+> **注**：这篇写于本站的 Hexo 时期。博客后来已经整体迁移到 Next.js 方案，文中的 Hexo/Butterfly/GitHub Pages 流程已不再使用，仅作留档。当前方案见[从 Hexo 迁移到 Next.js：这个博客现在怎么写、怎么发布](/blog/hexo-to-nextjs)。
 
 ## 写在前面
 

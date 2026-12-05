@@ -30,7 +30,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 			type: 'article', title: post.title, description, url,
 			images: image ? [{ url: image, alt: post.title }] : undefined,
 			tags: post.tags,
-			publishedTime: parsePostDate(post.date)?.toISOString()
+			publishedTime: parsePostDate(post.date)?.toISOString(),
+			modifiedTime: post.updated ? parsePostDate(post.updated)?.toISOString() : undefined
 		},
 		twitter: { card: 'summary_large_image', title: post.title, description, images: image ? [image] : undefined }
 	}
@@ -41,7 +42,9 @@ export default async function Page({ params }: PageProps) {
 	const post = await getPost(id)
 	if (!post) notFound()
 	const publishedDate = parsePostDate(post.date)
-	const date = publishedDate ? new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Shanghai' }).format(publishedDate) : null
+	const updatedDate = post.updated ? parsePostDate(post.updated) : null
+	const formatDate = (value: Date) => new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Shanghai' }).format(value)
+	const date = publishedDate ? formatDate(publishedDate) : null
 	return (
 		<div className='mx-auto flex max-w-[1140px] justify-center gap-6 px-6 pt-28 pb-12 max-sm:px-3'>
 			<article className='card bg-article static min-w-0 flex-1 rounded-2xl p-8 max-sm:p-5'>
@@ -49,6 +52,8 @@ export default async function Page({ params }: PageProps) {
 					<h1 className='text-center text-2xl leading-snug font-semibold text-balance'>{post.title}</h1>
 					<div className='text-secondary mt-4 flex flex-wrap justify-center gap-3 text-sm'>{post.tags.map(tag => <span key={tag}>#{tag}</span>)}</div>
 					{date && <time dateTime={publishedDate!.toISOString()} className='text-secondary mt-3 block text-center text-sm'>{date}</time>}
+					{updatedDate && <p className='text-secondary mt-2 text-center text-xs'>内容更新于 <time dateTime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></p>}
+					{post.environment && <p className='text-secondary mt-4 rounded-xl border bg-white/30 p-3 text-sm leading-relaxed'>适用环境：{post.environment}</p>}
 					{post.summary && <ArticleSummary summary={post.summary} />}
 				</header>
 				{post.toc.length > 0 && (

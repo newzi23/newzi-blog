@@ -3,6 +3,8 @@ export type BlogIndexItem = {
 	title: string
 	tags: string[]
 	date: string
+	updated?: string
+	environment?: string
 	summary?: string
 	cover?: string
 	hidden?: boolean
@@ -13,6 +15,8 @@ export type BlogConfig = {
 	title?: string
 	tags?: string[]
 	date?: string
+	updated?: string
+	environment?: string
 	summary?: string
 	cover?: string
 	hidden?: boolean

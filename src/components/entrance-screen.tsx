@@ -7,6 +7,7 @@ import siteContent from '@/config/site-content.json'
 type EntrancePhase = 'idle' | 'playing' | 'revealing'
 const EntranceContext = createContext<EntrancePhase>('idle')
 const SESSION_KEY = 'newzi:entrance-seen:v1'
+const SKIP_KEY = 'newzi:entrance-skip:v1'
 let seenInThisDocument = false
 
 export const useEntrancePhase = () => useContext(EntranceContext)
@@ -16,9 +17,14 @@ export function EntranceProvider({ children }: PropsWithChildren) {
 	const pathname = usePathname()
 	const [phase, setPhase] = useState<EntrancePhase>('idle')
 	const skipRef = useRef<HTMLButtonElement>(null)
+	const neverRef = useRef<HTMLButtonElement>(null)
 	const previousFocus = useRef<HTMLElement | null>(null)
 	const decision = useRef<{ pathname: string; play: boolean } | null>(null)
 	const close = useCallback(() => setPhase(current => current === 'playing' ? 'revealing' : current), [])
+	const skipPermanently = () => {
+		try { localStorage.setItem(SKIP_KEY, '1') } catch { /* Storage may be unavailable; still enter immediately. */ }
+		close()
+	}
 
 	useEffect(() => {
 		setPhase('idle')
@@ -29,21 +35,23 @@ export function EntranceProvider({ children }: PropsWithChildren) {
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 		if (decision.current?.pathname !== pathname) {
 			let seen = seenInThisDocument
+			let skipPermanently = false
+			try { skipPermanently = localStorage.getItem(SKIP_KEY) === '1' } catch { /* Optional preference. */ }
 			try {
 				seen ||= sessionStorage.getItem(SESSION_KEY) === '1'
 				sessionStorage.setItem(SESSION_KEY, '1')
 			} catch {
 				// Private browsing or unavailable storage still gets a document-level guard.
 			}
-			decision.current = { pathname, play: !seen && !reducedMotion.matches }
+			decision.current = { pathname, play: !seen && !skipPermanently && !reducedMotion.matches }
 			seenInThisDocument = true
 		}
 		if (!decision.current.play || reducedMotion.matches) return
 
 		previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
 		setPhase('playing')
-		const exitTimer = window.setTimeout(close, 2700)
-		const safetyTimer = window.setTimeout(() => setPhase('idle'), 4800)
+		const exitTimer = window.setTimeout(close, 1200)
+		const safetyTimer = window.setTimeout(() => setPhase('idle'), 2400)
 		const onMotionChange = () => { if (reducedMotion.matches) setPhase('idle') }
 		reducedMotion.addEventListener('change', onMotionChange)
 		return () => {
@@ -56,20 +64,21 @@ export function EntranceProvider({ children }: PropsWithChildren) {
 	useEffect(() => {
 		if (phase === 'idle') return
 		if (phase === 'revealing') {
-			if (document.activeElement === skipRef.current) {
+			if (document.activeElement === skipRef.current || document.activeElement === neverRef.current) {
 				const target = previousFocus.current
 				if (target && target !== document.body && target.isConnected) target.focus({ preventScroll: true })
-				else skipRef.current?.blur()
+				else (document.activeElement as HTMLElement | null)?.blur()
 			}
-			const timer = window.setTimeout(() => setPhase('idle'), 1100)
+			const timer = window.setTimeout(() => setPhase('idle'), 350)
 			return () => window.clearTimeout(timer)
 		}
 		skipRef.current?.focus({ preventScroll: true })
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key === 'Tab') {
 				event.preventDefault()
-				skipRef.current?.focus({ preventScroll: true })
-			} else if (['Escape', 'Enter', ' '].includes(event.key)) {
+				const target = document.activeElement === skipRef.current ? neverRef.current : skipRef.current
+				target?.focus({ preventScroll: true })
+			} else if (event.key === 'Escape') {
 				event.preventDefault()
 				close()
 			}
@@ -110,7 +119,10 @@ export function EntranceProvider({ children }: PropsWithChildren) {
 					</div>
 					<div className='entrance-footer'>
 						<span className='entrance-welcome'><i aria-hidden='true' /> 很高兴在这里遇见你</span>
-						<button ref={skipRef} type='button' onClick={close} tabIndex={visiblePhase === 'playing' ? 0 : -1} className='entrance-skip'>进入博客 <span aria-hidden='true'>↗</span><kbd>Esc</kbd></button>
+						<div className='entrance-actions'>
+							<button ref={skipRef} type='button' onClick={close} tabIndex={visiblePhase === 'playing' ? 0 : -1} className='entrance-skip'>进入博客 <span aria-hidden='true'>↗</span><kbd>Esc</kbd></button>
+							<button ref={neverRef} type='button' onClick={skipPermanently} tabIndex={visiblePhase === 'playing' ? 0 : -1} className='entrance-skip entrance-never'>以后直接进入</button>
+						</div>
 					</div>
 					<div className='entrance-progress' aria-hidden='true' />
 				</div>

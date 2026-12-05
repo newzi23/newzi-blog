@@ -153,8 +153,8 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 32px;
-	height: 32px;
+	width: 44px;
+	height: 44px;
 	padding: 0;
 	background: rgba(255, 255, 255, 0.9);
 	border: 1px solid rgba(0, 0, 0, 0.1);
@@ -167,7 +167,8 @@
 	z-index: 10;
 }
 
-.prose .code-block-wrapper:hover .code-block-copy-btn {
+.prose .code-block-wrapper:hover .code-block-copy-btn,
+.prose .code-block-wrapper:focus-within .code-block-copy-btn {
 	opacity: 1;
 }
 
@@ -178,6 +179,15 @@
 
 .prose .code-block-copy-btn:active {
 	transform: scale(0.95);
+}
+
+.prose .code-block-copy-btn:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 3px;
+}
+
+@media (hover: none), (pointer: coarse) {
+	.prose .code-block-copy-btn { opacity: 1; }
 }
 
 /* Images */

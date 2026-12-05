@@ -4,6 +4,8 @@ aliases:
   - OpenList 部署
   - 把 OpenList 跑在 Cloudflare Workers 上
 date: 2026-11-04T22:08
+updated: 2026-12-05
+environment: 本文写作时的 OpenList Worker 分支与 Cloudflare Workers + KV 部署；不等同于当前所有上游版本。
 tags:
   - OpenList
   - Cloudflare Workers
@@ -14,6 +16,14 @@ summary: 把 OpenList 部署到 Cloudflare Workers 的完整记录：为什么�
 cover: /blogs/openlist-on-cloudflare-workers/cover.webp
 hidden: false
 ---
+
+## 阅读前说明
+
+本文保留的是 2026 年 11 月的部署与运维记录，对应[我的 Worker 分支](https://github.com/newzi23/OpenList-Worker-newzi)。免费额度、接口和缓存行为可能随平台或上游版本变化，正式使用前应对照自己的版本与 [Cloudflare 官方限制说明](https://developers.cloudflare.com/workers/platform/limits/)。
+
+文中的 pnpm/npm 报错、代理需求与远程请求拦截，来自当时的本机网络和自动化执行环境，不能据此判断这些工具在其他环境中不可用。涉及密钥的命令是示意，不要原样复制占位符。
+
+**2026-12-05 更新**：补充适用环境和上述边界说明；本次没有重新部署 OpenList，也没有重新验证额度、KV 缓存或当前线上存储配置。
 
 ## 先说结论
 

@@ -16,7 +16,7 @@ Next.js 16 (App Router) + React + TypeScript + Tailwind
      也支持 Cloudflare Workers（opennextjs/cloudflare，见 wrangler.toml）
 ```
 
-内容全部保存在**静态文件**中。文章正文在构建时读取并渲染为 HTML，目录、代码高亮和公式一并生成；列表页和首页卡片仍读取生成的文章索引：
+内容全部保存在**静态文件**中。文章正文在构建时读取并渲染为 HTML，目录、代码高亮和公式一并生成；首页、列表页和关于页也提供构建期内容，浏览器负责后续交互与索引更新：
 
 | 路径 | 作用 |
 | --- | --- |
@@ -80,6 +80,8 @@ cover: /blogs/arch-niri-setup/cover.webp
 | --- | --- | --- |
 | `title` | ✅ | 文章标题 |
 | `date` | 建议 | `YYYY-MM-DD` 或 `YYYY-MM-DDTHH:mm`，列表按它倒序 |
+| `updated` | | 内容修改日期；不代表全文已重新验证，不改变文章发布时间和排序 |
+| `environment` | | 适用版本与环境说明；实际验证范围在正文交代 |
 | `tags` | | 标签数组 |
 | `category` | | 分类（`site-content.json` 里 `enableCategories` 为 true 时启用） |
 | `summary` | | 摘要 |

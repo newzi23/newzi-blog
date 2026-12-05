@@ -53,10 +53,11 @@ export default function HiCard() {
 						/>
 					</>
 				)}
-				<img src='/images/avatar.png' className='mx-auto rounded-full' style={{ width: 120, height: 120, boxShadow: ' 0 16px 32px -5px #E2D9CE' }} />
+				<img src='/images/avatar.png' alt={`${username} 的头像`} width={96} height={96} className='mx-auto rounded-full' style={{ boxShadow: ' 0 16px 32px -5px #E2D9CE' }} />
 				<h1 className='font-averia mt-3 text-2xl'>
-					{greeting} <br /> I'm <span className='text-linear text-[32px]'>{username}</span> , Nice to <br /> meet you!
+					{greeting} <br /> I'm <span className='text-linear text-[32px]'>{username}</span>
 				</h1>
+				<p className='text-secondary mx-auto mt-3 max-w-64 text-sm leading-relaxed'>记录 Arch Linux、niri 和自建服务的折腾过程。</p>
 			</Card>
 		</HomeDraggableLayer>
 	)

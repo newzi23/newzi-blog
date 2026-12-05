@@ -1,0 +1,14 @@
+{
+  "title": "从 Hexo 迁移到 Next.js：这个博客现在怎么写、怎么发布",
+  "date": "2026-12-05",
+  "updated": "2026-12-05",
+  "environment": "Next.js 16 + React + TypeScript，Vercel 部署，Obsidian 编辑 Markdown。",
+  "tags": [
+    "Next.js",
+    "Obsidian",
+    "博客"
+  ],
+  "category": "建站",
+  "summary": "记录本站从 Hexo 迁移后的实际结构：保留卡片界面，文章在构建时生成 HTML，用 Obsidian 写 Markdown，推送 GitHub 后自动发布。",
+  "hidden": false
+}

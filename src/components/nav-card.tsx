@@ -82,7 +82,8 @@ export default function NavCard() {
 		else if (pathname == '/write') return 'mini'
 		else return 'icons'
 	}, [pathname])
-	if (maxSM) form = 'icons'
+	const compactHome = pathname === '/' && center.width < 1200
+	if (maxSM || compactHome) form = 'icons'
 
 	const itemHeight = form === 'full' ? 52 : 40
 
@@ -115,7 +116,7 @@ export default function NavCard() {
 		}
 	}, [hoveredIndex, activeIndex, form])
 
-	if (maxSM) position = { x: center.x - size.width / 2, y: 16 }
+	if (maxSM || compactHome) position = { x: center.x - size.width / 2, y: 16 }
 
 	if (show)
 		return (

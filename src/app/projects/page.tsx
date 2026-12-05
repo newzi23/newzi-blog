@@ -65,7 +65,11 @@ export default function Page() {
 		<>
 			<input ref={keyInputRef} type='file' accept='.pem' className='hidden' onChange={handlePemChange} />
 
-			<div className='flex flex-col items-center justify-center px-6 pt-32 pb-12'>
+			<div className='flex flex-col items-center justify-center gap-8 px-6 pt-32 pb-12 max-sm:px-3'>
+				<header className='max-w-2xl text-center'>
+					<h1 className='text-2xl font-semibold'>我的项目</h1>
+					<p className='text-secondary mt-3 text-sm leading-relaxed'>用过、改过，也记录下来的东西。这里整理源码入口与相关实践文章。</p>
+				</header>
 				<div className='grid w-full max-w-[1200px] grid-cols-2 gap-6 max-md:grid-cols-1'>
 					{projects.map(project => (
 						<ProjectCard key={project.url} project={project} isEditMode={isEditMode} onUpdate={handleUpdate} onDelete={() => handleDelete(project)} />

@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "name": "new至 blog",
+    "year": 2026,
+    "description": "记录 Linux、自建服务与折腾过程的个人博客。基于 YYsuni 的开源项目定制，使用 Obsidian 写 Markdown，通过 GitHub 与 Vercel 发布；这里保存自己的文章、配置和界面调整。",
+    "image": "/images/avatar.png",
+    "url": "/blog/hexo-to-nextjs",
+    "github": "https://github.com/newzi23/newzi-blog",
+    "tags": ["Next.js", "Obsidian", "持续更新"]
+  },
+  {
+    "name": "OpenList Worker 部署记录",
+    "year": 2026,
+    "description": "基于 OpenListTeam/OpenList-Worker 的个人分支，将文件列表服务部署到 Cloudflare Workers。文章记录 KV 绑定、密钥管理、免费额度与备份的踩坑过程；适用范围与验证时间见正文。",
+    "image": "/blogs/openlist-on-cloudflare-workers/cover.webp",
+    "url": "/blog/openlist-on-cloudflare-workers",
+    "github": "https://github.com/newzi23/OpenList-Worker-newzi",
+    "tags": ["Cloudflare Workers", "OpenList", "部署与运维"]
+  }
+]
