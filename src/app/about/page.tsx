@@ -95,7 +95,7 @@ export default function Page() {
 							{loading ? (
 								<div className='text-secondary text-center'>加载中...</div>
 							) : (
-								<motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className='card relative p-6'>
+								<motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'tween', duration: 0.3 }} className='card relative p-6'>
 									<div className='prose prose-sm max-w-none'>{content}</div>
 								</motion.div>
 							)}
