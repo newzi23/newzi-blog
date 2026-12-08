@@ -1,1 +1,8 @@
-[]
+[
+  {"name":"ArchWiki","logo":"/images/resources/arch.svg","url":"https://wiki.archlinux.org/title/Main_page","description":"Arch Linux 的社区文档。查安装后配置、软件用法与排错时，可以先定位对应条目，再结合本机版本核对。","tags":["Linux","文档"],"stars":0},
+  {"name":"niri 文档","logo":"/images/resources/niri.svg","url":"https://niri-wm.github.io/niri/","description":"niri 官方文档入口，包含配置、快捷键、窗口规则与常见问题。使用配置示例前，先核对自己安装的版本。","tags":["Linux","niri","文档"],"stars":0},
+  {"name":"Obsidian 帮助","logo":"/images/resources/obsidian.svg","url":"https://help.obsidian.md/","description":"Obsidian 官方帮助。本站使用 Markdown 与 Git 管理文章，这里可查仓库、附件、链接和属性的基础用法。","tags":["写作","文档"],"stars":0},
+  {"name":"Cloudflare Workers 文档","logo":"/images/resources/cloudflare.svg","url":"https://developers.cloudflare.com/workers/","description":"Workers 官方开发文档。查部署、绑定与运行限制时，搭配 KV 文档和账户当前套餐说明阅读。","tags":["自建服务","文档"],"stars":0},
+  {"name":"OpenList Worker","logo":"/images/resources/openlist.svg","url":"https://github.com/OpenListTeam/OpenList-Worker","description":"OpenList Worker 上游仓库，提供部署说明与版本更新记录。本站网盘基于这一项目的个人分支部署。","tags":["自建服务","开源"],"stars":0},
+  {"name":"GitHub 文档","logo":"/images/resources/git.svg","url":"https://docs.github.com/zh","description":"GitHub 官方中文文档。仓库、提交、拉取请求和身份验证问题的参考入口，也适合配合本站的 Git 写作流程查阅。","tags":["写作","Git","文档"],"stars":0}
+]

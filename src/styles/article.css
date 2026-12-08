@@ -65,7 +65,7 @@
 
 .prose strong {
 	font-weight: 600;
-	color: var(--color-brand);
+	color: var(--color-primary);
 }
 
 /* Links */

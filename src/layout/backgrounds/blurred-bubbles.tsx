@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import siteContent from '@/config/site-content.json'
 import { makeNoise2D, rand } from './utils'
 
@@ -27,6 +27,7 @@ export default function BlurredBubblesBackground({
 	const ref = useRef<HTMLCanvasElement>(null)
 	const noise = useRef(makeNoise2D())
 	const animRef = useRef(0)
+	const reducedMotion = useReducedMotion()
 
 	useEffect(() => {
 		const canvas = ref.current
@@ -293,8 +294,9 @@ export default function BlurredBubblesBackground({
 			animRef.current = requestAnimationFrame(frame)
 		}
 
-		if (window.innerWidth < 640) {
-			setTimeout(() => {
+		let startTimer: number | undefined
+		if (window.innerWidth < 640 && !reducedMotion) {
+			startTimer = window.setTimeout(() => {
 				animRef.current = requestAnimationFrame(frame)
 			}, startDelayMs)
 		}
@@ -302,11 +304,12 @@ export default function BlurredBubblesBackground({
 		draw()
 
 		return () => {
+			if (startTimer !== undefined) window.clearTimeout(startTimer)
 			cancelAnimationFrame(animRef.current)
 			ro.disconnect()
 			if (resizeTimer !== null) window.clearTimeout(resizeTimer)
 		}
-	}, [colors, regenerateKey])
+	}, [colors, regenerateKey, reducedMotion])
 
 	return (
 		<motion.div

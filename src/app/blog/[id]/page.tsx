@@ -6,6 +6,7 @@ import { ArticleContent } from '@/components/article-content'
 import { ArticleSummary } from '@/components/article-summary'
 import { parsePostDate } from '@/lib/post-date'
 import { BlogSidebar } from '@/components/blog-sidebar'
+import { PostNavigation } from '@/components/post-navigation'
 import BlogInteractions from './blog-client'
 
 export const dynamicParams = false
@@ -65,6 +66,7 @@ export default async function Page({ params }: PageProps) {
 					</details>
 				)}
 				<div className='prose mt-6 max-w-none cursor-text'><ArticleContent html={post.html} /></div>
+				<PostNavigation post={post} posts={publicPosts} />
 			</article>
 			<BlogSidebar cover={post.cover} summary={post.summary} toc={post.toc} slug={post.slug} />
 			<BlogInteractions slug={post.slug} />

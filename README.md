@@ -108,7 +108,7 @@ export XDG_RUNTIME_DIR=/tmp/pnpm-run && mkdir -p "$XDG_RUNTIME_DIR"
 
 ## 首页进场动画
 
-首页首次访问会播放双层方框翻转、头像与站名浮现、细线展开和卡片入场。约 2.7 秒后开始退场，
+首页首次访问会播放双层方框翻转、头像与站名浮现、细线展开和卡片入场。约 1.2 秒后开始退场，
 可点「进入博客」或按 Esc 跳过；同一标签页后续访问首页不重复播放。
 系统开启「减少动态效果」时直接进入页面，直接访问文章也不会播放。
 动画只在客户端挂载，页面内容保留在它下面；JavaScript 不可用时不会出现遮罩。
@@ -133,10 +133,11 @@ export XDG_RUNTIME_DIR=/tmp/pnpm-run && mkdir -p "$XDG_RUNTIME_DIR"
 
 本仓库从 `YYsuni/2025-blog-public` 导入后做了这些改动，将来若要参考上游需注意：
 
-1. **移除了作者的全部内容与个人素材**：75 篇文章、`public/images/*`（美术图/头像/雪花等）、
-   `public/music/*`、`public/live2d/*`、`src/app/live2d/`。
+1. **移除了作者的文章与个人素材**：原有文章、`public/images/*`（美术图/头像/雪花等）、
+   `public/music/*`、`public/live2d/*`、`src/app/live2d/`；2026-12-08 补清了相册中残留的 13 组个人文案。
+   空相册设置 `noindex`，有图片后才加入 sitemap；素材位置可用于本站自己的内容。
 2. **站点信息改为本仓库的**（`src/config/site-content.json`、`src/app/about/list.json`）；
-   `bloggers` / `projects` / `share` 三个列表清空为 `[]`。
+   项目页展示本站维护的服务与源码，推荐页整理相关官方资料，博主页从原作者 YYsuni 开始收录。
 3. **关闭了依赖 GitHub App 的功能**：`hideEditButton: true`，并关掉 `writeButtons` 卡片，
    导航里的「(开发中)」标签也去掉了。网页版编辑器需要创建 GitHub App 并把私钥填进浏览器，
    我们改用 Obsidian，所以不再需要。
@@ -178,8 +179,9 @@ export XDG_RUNTIME_DIR=/tmp/pnpm-run && mkdir -p "$XDG_RUNTIME_DIR"
 2. **frontmatter 不能删**：它是元数据来源。删了不会报错，但标题/日期会沿用旧的 `config.json`，
    容易困惑。
 3. `config.json` 与 `index.json` 是**生成物**。直接改它们会在下次 `build`/`dev` 时被覆盖。
-4. **空页面**：`我的项目`（`/projects`）、`推荐分享`（`/share`）、`优秀博客`（`/bloggers`）
-   的列表已清空，现在是空状态。想填就编辑对应的 `list.json`。
+4. **内容维护**：`项目与服务`（`/projects`）、`推荐分享`（`/share`）、`优秀博客`（`/bloggers`）
+   的内容在各自目录的 `list.json`。推荐与博主的 `stars: 0` 表示未评分，访客页不显示星级。
+   `public/blogs/_Arch与niri选题.md` 是后续选题清单，不进入文章索引；`public/` 下的文件仍可被直接访问，不要放私人草稿。
 5. **用生产构建预览时，往 `public/` 新增的文件要重新构建才会被服务。**
    Next.js 的静态文件清单是构建期生成的，`next start` 不会自动发现新文件——实测新加的图片会 404，
    重新 `pnpm build` 并重启后才变 200。线上不受影响（每次 push 都会重新构建）。

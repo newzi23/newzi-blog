@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">niri 配置与快捷键</title>
+  <desc id="desc">原创示意封面：滚动平铺的三列窗口与方向键，表示配置、验证和导航。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e9f7fa"/><stop offset="1" stop-color="#d7e6f1"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="32" fill="url(#bg)"/>
+  <g font-family="sans-serif" fill="#173d4b">
+    <text x="76" y="106" font-size="24" letter-spacing="4">LINUX DESKTOP / NIRI</text>
+    <text x="72" y="192" font-size="58" font-weight="700">配置与快捷键</text>
+    <text x="76" y="246" font-size="25">查动作 · 验证 KDL · 理解列与窗口</text>
+  </g>
+  <g stroke="#386b7b" stroke-width="3">
+    <rect x="78" y="314" width="282" height="224" rx="20" fill="#f9fdff"/>
+    <rect x="384" y="314" width="282" height="104" rx="20" fill="#f9fdff"/>
+    <rect x="384" y="434" width="282" height="104" rx="20" fill="#f9fdff"/>
+    <rect x="690" y="314" width="186" height="224" rx="20" fill="#ffffff" opacity="0.6"/>
+  </g>
+  <g fill="#28677c" font-family="monospace" font-size="24">
+    <text x="112" y="364">binds {</text><text x="112" y="410">  Mod+Left</text><text x="112" y="490">}</text>
+    <text x="421" y="378">focus ↑</text><text x="421" y="498">focus ↓</text>
+  </g>
+  <g transform="translate(934 336)" fill="#173d4b" font-family="sans-serif" font-size="30" text-anchor="middle">
+    <rect x="54" width="64" height="64" rx="12" fill="#fff"/><text x="86" y="43">↑</text>
+    <rect y="80" width="64" height="64" rx="12" fill="#fff"/><text x="32" y="123">←</text>
+    <rect x="80" y="80" width="64" height="64" rx="12" fill="#fff"/><text x="112" y="123">→</text>
+    <rect x="54" y="160" width="64" height="64" rx="12" fill="#fff"/><text x="86" y="203">↓</text>
+  </g>
+  <text x="78" y="590" font-family="sans-serif" font-size="20" fill="#386b7b">new至 blog · 官方资料与本机只读核验</text>
+</svg>

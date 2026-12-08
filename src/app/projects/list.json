@@ -2,36 +2,34 @@
   {
     "name": "我的网盘 · OpenList",
     "year": 2026,
-    "description": "自己部署并维护的文件列表服务，用于集中管理和分享文件。基于 OpenList Worker，部署在 Cloudflare Workers。",
-    "image": "/blogs/openlist-on-cloudflare-workers/cover.webp",
+    "description": "自己部署并维护的文件列表服务，基于 OpenList Worker，运行在 Cloudflare Workers。访问入口、个人源码分支与部署记录集中在这里；文章交代 KV 绑定、免费额度和备份的实践范围。",
+    "image": "/images/projects/openlist.svg",
     "url": "https://newzi.dpdns.org/",
+    "urlLabel": "打开网盘",
     "github": "https://github.com/newzi23/OpenList-Worker-newzi",
-    "tags": ["自建服务", "网盘", "OpenList"]
+    "relatedArticle": "/blog/openlist-on-cloudflare-workers",
+    "relatedArticleLabel": "阅读部署记录",
+    "tags": ["自建服务", "Cloudflare Workers", "OpenList"]
   },
   {
     "name": "我的图床",
     "year": 2026,
-    "description": "自己部署并维护的图片托管服务，用于存放博客与日常分享的图片。上传图片需要登录。",
-    "image": "/images/avatar.png",
+    "description": "自己部署并维护的图片托管服务，用于存放博客与日常分享的图片。上传图片需要登录，入口直接进入登录页。",
+    "image": "/images/projects/image-host.svg",
     "url": "https://kumamon.eu.org/login",
+    "urlLabel": "进入图床登录",
     "tags": ["自建服务", "图片托管", "登录使用"]
   },
   {
     "name": "new至 blog",
     "year": 2026,
-    "description": "记录 Linux、自建服务与折腾过程的个人博客。基于 YYsuni 的开源项目定制，使用 Obsidian 写 Markdown，通过 GitHub 与 Vercel 发布；这里保存自己的文章、配置和界面调整。",
-    "image": "/images/avatar.png",
-    "url": "/blog/hexo-to-nextjs",
+    "description": "记录 Linux、自建服务与折腾过程的个人博客。基于 YYsuni 的开源项目定制，使用 Obsidian 写 Markdown，通过 GitHub 与 Vercel 发布。源码保存自己的文章、配置与界面调整，迁移记录介绍当前写作和发布流程。",
+    "image": "/images/projects/blog.svg",
+    "url": "/",
+    "urlLabel": "浏览博客",
     "github": "https://github.com/newzi23/newzi-blog",
+    "relatedArticle": "/blog/hexo-to-nextjs",
+    "relatedArticleLabel": "阅读迁移记录",
     "tags": ["Next.js", "Obsidian", "持续更新"]
-  },
-  {
-    "name": "OpenList Worker 部署记录",
-    "year": 2026,
-    "description": "基于 OpenListTeam/OpenList-Worker 的个人分支，将文件列表服务部署到 Cloudflare Workers。文章记录 KV 绑定、密钥管理、免费额度与备份的踩坑过程；适用范围与验证时间见正文。",
-    "image": "/blogs/openlist-on-cloudflare-workers/cover.webp",
-    "url": "/blog/openlist-on-cloudflare-workers",
-    "github": "https://github.com/newzi23/OpenList-Worker-newzi",
-    "tags": ["Cloudflare Workers", "OpenList", "部署与运维"]
   }
 ]

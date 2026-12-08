@@ -13,6 +13,9 @@ export interface Project {
 	description: string
 	image: string
 	url: string
+	urlLabel?: string
+	relatedArticle?: string
+	relatedArticleLabel?: string
 	tags: string[]
 	github?: string
 	npm?: string
@@ -96,6 +99,8 @@ export function ProjectCard({ project, isEditMode = false, onUpdate, onDelete }:
 					<img
 						src={localProject.image}
 						alt={localProject.name}
+						width={64}
+						height={64}
 						className={cn('h-16 w-16 shrink-0 rounded-xl object-cover', canEdit && 'cursor-pointer')}
 						onClick={() => canEdit && setShowImageDialog(true)}
 					/>
@@ -164,6 +169,30 @@ export function ProjectCard({ project, isEditMode = false, onUpdate, onDelete }:
 							className='bg-secondary/10 border-secondary/20 flex-1 rounded-lg border px-3 py-1.5 text-sm focus:outline-none'
 						/>
 						<input
+							type='text'
+							value={localProject.urlLabel || ''}
+							onChange={e => handleFieldChange('urlLabel', e.target.value || undefined)}
+							placeholder='访问按钮文字（可选）'
+							aria-label='访问按钮文字'
+							className='bg-secondary/10 border-secondary/20 min-w-0 flex-1 rounded-lg border px-3 py-1.5 text-sm focus:outline-none'
+						/>
+						<input
+							type='text'
+							value={localProject.relatedArticle || ''}
+							onChange={e => handleFieldChange('relatedArticle', e.target.value || undefined)}
+							placeholder='相关文章路径（可选）'
+							aria-label='相关文章路径'
+							className='bg-secondary/10 border-secondary/20 min-w-0 flex-1 rounded-lg border px-3 py-1.5 text-sm focus:outline-none'
+						/>
+						<input
+							type='text'
+							value={localProject.relatedArticleLabel || ''}
+							onChange={e => handleFieldChange('relatedArticleLabel', e.target.value || undefined)}
+							placeholder='文章按钮文字（可选）'
+							aria-label='文章按钮文字'
+							className='bg-secondary/10 border-secondary/20 min-w-0 flex-1 rounded-lg border px-3 py-1.5 text-sm focus:outline-none'
+						/>
+						<input
 							type='url'
 							value={localProject.github || ''}
 							onChange={e => handleFieldChange('github', e.target.value || undefined)}
@@ -182,10 +211,9 @@ export function ProjectCard({ project, isEditMode = false, onUpdate, onDelete }:
 					<>
 						<Link
 							href={localProject.url}
-							target='_blank'
-							rel='noopener noreferrer'
-							className='bg-card hover:bg-bg rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors'>
-							Website
+							{...(localProject.url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+							className='bg-card hover:bg-bg rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2'>
+							{localProject.urlLabel || '访问网站'}
 						</Link>
 						{localProject.github && (
 							<Link
@@ -193,7 +221,15 @@ export function ProjectCard({ project, isEditMode = false, onUpdate, onDelete }:
 								target='_blank'
 								rel='noopener noreferrer'
 								className='bg-card hover:bg-bg rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors'>
-								GitHub
+								查看源码
+							</Link>
+						)}
+						{localProject.relatedArticle && (
+							<Link
+								href={localProject.relatedArticle}
+								{...(localProject.relatedArticle.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+								className='bg-card hover:bg-bg rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2'>
+								{localProject.relatedArticleLabel || '阅读相关文章'}
 							</Link>
 						)}
 						{localProject.npm && (

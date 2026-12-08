@@ -353,7 +353,7 @@ export default function BlogPage({ initialItems }: { initialItems: BlogIndexItem
 								onClick={() => setDisplayMode(option.value as DisplayMode)}
 								className={cn(
 									'btn-rounded px-3 py-1.5 text-xs font-medium transition-all',
-									displayMode === option.value ? 'bg-brand text-white shadow-sm' : 'text-secondary hover:text-brand hover:bg-white/60'
+									displayMode === option.value ? 'bg-brand-ink text-white shadow-sm' : 'text-secondary hover:text-brand-ink hover:bg-white/60'
 								)}>
 								{option.label}
 							</motion.button>
@@ -436,7 +436,7 @@ export default function BlogPage({ initialItems }: { initialItems: BlogIndexItem
 											<div
 												className={cn(
 													'min-w-0 flex-1 text-sm leading-relaxed font-medium transition-all sm:truncate',
-													editMode ? null : 'group-hover:text-brand group-hover:translate-x-2'
+													editMode ? null : 'group-hover:text-brand-ink group-hover:translate-x-2'
 												)}>
 												{it.title || it.slug}
 												{hasRead && <span className='text-secondary ml-2 text-xs'>[已阅读]</span>}

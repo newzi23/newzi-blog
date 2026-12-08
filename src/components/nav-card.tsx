@@ -28,30 +28,35 @@ const list = [
 		icon: ScrollOutlineSVG,
 		iconActive: ScrollFilledSVG,
 		label: '近期文章',
+		shortLabel: '文章',
 		href: '/blog'
 	},
 	{
 		icon: ProjectsOutlineSVG,
 		iconActive: ProjectsFilledSVG,
 		label: '项目与服务',
+		shortLabel: '项目',
 		href: '/projects'
 	},
 	{
 		icon: AboutOutlineSVG,
 		iconActive: AboutFilledSVG,
 		label: '关于网站',
+		shortLabel: '关于',
 		href: '/about'
 	},
 	{
 		icon: ShareOutlineSVG,
 		iconActive: ShareFilledSVG,
 		label: '推荐分享',
+		shortLabel: '推荐',
 		href: '/share'
 	},
 	{
 		icon: WebsiteOutlineSVG,
 		iconActive: WebsiteFilledSVG,
 		label: '优秀博客',
+		shortLabel: '博客',
 		href: '/bloggers'
 	}
 ]
@@ -85,7 +90,7 @@ export default function NavCard() {
 	const compactHome = pathname === '/' && center.width < 1200
 	if (maxSM || compactHome) form = 'icons'
 
-	const itemHeight = form === 'full' ? 52 : 40
+	const itemHeight = form === 'full' ? 52 : 44
 
 	let position = useMemo(() => {
 		if (form === 'full') {
@@ -102,10 +107,10 @@ export default function NavCard() {
 
 	const size = useMemo(() => {
 		if (form === 'mini') return { width: 64, height: 64 }
-		else if (form === 'icons') return { width: Math.min(340, Math.max(0, (center.width || 372) - 32)), height: 64 }
+		else if (form === 'icons') return { width: Math.min(340, Math.max(0, (center.width || 372) - 32)), height: 76 }
 		else return { width: styles.width, height: styles.height }
 	}, [form, styles, center.width])
-	const iconGap = Math.max(0, (size.width - 24 - 40 - list.length * itemHeight) / list.length)
+	const iconGap = Math.max(0, (size.width - 24 - 32 - list.length * itemHeight) / list.length)
 
 	useEffect(() => {
 		if (form === 'icons' && activeIndex !== undefined && hoveredIndex !== activeIndex) {
@@ -144,9 +149,10 @@ export default function NavCard() {
 							className='flex shrink-0 items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
 							href='/'
 							aria-label={`${siteContent.meta.title} 首页`}
+							title='返回首页'
 							aria-current={pathname === '/' ? 'page' : undefined}
 							style={form === 'icons' ? { marginRight: iconGap } : undefined}>
-							<img src='/images/avatar.png' alt='' width={40} height={40} style={{ boxShadow: ' 0 12px 20px -5px #E2D9CE' }} className='rounded-full' />
+							<img src='/images/avatar.png' alt='' width={40} height={40} style={{ boxShadow: ' 0 12px 20px -5px #E2D9CE' }} className={cn('rounded-full', form === 'icons' && 'h-8 w-8')} />
 							{form === 'full' && <span className='font-averia mt-1 text-2xl leading-none font-medium'>{siteContent.meta.title}</span>}
 						</Link>
 
@@ -168,7 +174,7 @@ export default function NavCard() {
 														left: hoveredIndex * (itemHeight + iconGap) - extraSize,
 														top: -extraSize,
 														width: itemHeight + extraSize * 2,
-														height: itemHeight + extraSize * 2
+														height: 52 + extraSize * 2
 													}
 												: { top: hoveredIndex * (itemHeight + 8), left: 0, width: '100%', height: itemHeight }
 										}
@@ -185,14 +191,15 @@ export default function NavCard() {
 											key={item.href}
 											href={item.href}
 											aria-label={item.label}
+											title={item.label}
 											aria-current={pathname === item.href ? 'page' : activeIndex === index ? 'location' : undefined}
-											className={cn('text-secondary text-md relative z-10 flex items-center gap-3 rounded-full px-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand', form === 'icons' && 'h-10 w-10 shrink-0 justify-center p-0')}
+											className={cn('text-secondary text-md relative z-10 flex items-center gap-3 rounded-full px-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand', form === 'icons' && 'h-[52px] w-11 shrink-0 flex-col justify-center gap-1 p-0')}
 											onFocus={() => setHoveredIndex(index)}
 											onMouseEnter={() => setHoveredIndex(index)}>
-											<div aria-hidden='true' className='flex h-7 w-7 items-center justify-center'>
-												{hoveredIndex == index ? <item.iconActive className='text-brand absolute h-7 w-7' /> : <item.icon className='absolute h-7 w-7' />}
+											<div aria-hidden='true' className={cn('relative flex h-7 w-7 items-center justify-center', form === 'icons' && 'h-5 w-5')}>
+												{hoveredIndex == index ? <item.iconActive className={cn('text-brand-ink absolute h-7 w-7', form === 'icons' && 'h-5 w-5')} /> : <item.icon className={cn('absolute h-7 w-7', form === 'icons' && 'h-5 w-5')} />}
 											</div>
-											{form !== 'icons' && <span className={clsx(index == hoveredIndex && 'text-primary font-medium')}>{item.label}</span>}
+											<span className={clsx(index == hoveredIndex && 'text-primary font-medium', form === 'icons' && 'text-[10px] leading-3')}>{form === 'icons' ? item.shortLabel : item.label}</span>
 										</Link>
 									))}
 								</div>

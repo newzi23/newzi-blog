@@ -148,6 +148,30 @@ export default function CreateDialog({ project, onClose, onSave }: CreateDialogP
 
 				<div className='mt-3 space-y-2'>
 					<input
+						type='text'
+						value={formData.urlLabel || ''}
+						onChange={e => setFormData({ ...formData, urlLabel: e.target.value || undefined })}
+						placeholder='访问按钮文字（可选）'
+						aria-label='访问按钮文字'
+						className='w-full rounded-md border border-gray-300 bg-gray-50 px-3 py-2 text-sm focus:outline-none'
+					/>
+					<input
+						type='text'
+						value={formData.relatedArticle || ''}
+						onChange={e => setFormData({ ...formData, relatedArticle: e.target.value || undefined })}
+						placeholder='相关文章路径（可选，如 /blog/slug）'
+						aria-label='相关文章路径'
+						className='w-full rounded-md border border-gray-300 bg-gray-50 px-3 py-2 text-sm focus:outline-none'
+					/>
+					<input
+						type='text'
+						value={formData.relatedArticleLabel || ''}
+						onChange={e => setFormData({ ...formData, relatedArticleLabel: e.target.value || undefined })}
+						placeholder='文章按钮文字（可选）'
+						aria-label='文章按钮文字'
+						className='w-full rounded-md border border-gray-300 bg-gray-50 px-3 py-2 text-sm focus:outline-none'
+					/>
+					<input
 						type='url'
 						value={formData.github || ''}
 						onChange={e => setFormData({ ...formData, github: e.target.value || undefined })}

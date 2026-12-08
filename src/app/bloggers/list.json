@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "name": "YYsuni",
+    "avatar": "/images/resources/yysuni.svg",
+    "url": "https://www.yysuni.com/",
+    "description": "本站原始设计与代码的作者。博客记录前端开发、图形交互、独立项目和学习笔记，项目展示与系列文章都值得参考。",
+    "stars": 0,
+    "status": "recent"
+  }
+]

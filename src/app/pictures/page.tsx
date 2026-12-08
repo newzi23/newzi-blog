@@ -157,8 +157,10 @@ export default function Page() {
 			<RandomLayout pictures={pictures} isEditMode={isEditMode} onDeleteSingle={handleDeleteSingleImage} onDeleteGroup={handleDeleteGroup} />
 
 			{pictures.length === 0 && (
-				<div className='text-secondary flex min-h-screen items-center justify-center text-center text-sm'>
-					还没有上传图片，点击右上角「编辑」后即可开始上传。
+				<div className='text-secondary flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center text-sm'>
+					<h1 className='text-primary text-xl font-semibold'>图片收藏</h1>
+					<p>暂未发布图片，之后会在这里整理桌面与日常截图。</p>
+					<a href='/blog' className='text-brand-ink underline underline-offset-4'>先看看文章 →</a>
 				</div>
 			)}
 

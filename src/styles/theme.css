@@ -25,6 +25,8 @@
 	--color-bg: #eeeeee;
 	--color-border: #fff;
 	--color-brand: #35bfab;
+	/* 浅青用于装饰，深青用于文字和白字按钮。 */
+	--color-brand-ink: #086b7d;
 	--color-card: #ffffff66;
 	--color-article: #ffffffcc;
 

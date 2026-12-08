@@ -1,4 +1,5 @@
 export default function StarRating({ stars }: { stars: number }) {
+	if (stars <= 0) return null
 	return (
 		<div className='flex items-center gap-0.5'>
 			{[1, 2, 3, 4, 5].map(index => (

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import siteContent from '@/config/site-content.json'
+import pictures from './list.json'
 
 const title = '图片收藏'
 const description = 'newzi 的图片收藏。'
 
 export const metadata: Metadata = {
+	robots: pictures.length === 0 ? { index: false, follow: true } : undefined,
 	title,
 	description,
 	alternates: { canonical: '/pictures', types: { 'application/rss+xml': '/rss.xml' } },

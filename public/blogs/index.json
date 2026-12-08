@@ -1,5 +1,21 @@
 [
   {
+    "slug": "niri-shortcuts-and-config",
+    "title": "niri 配置与快捷键：先查动作，再验证配置",
+    "tags": [
+      "niri",
+      "Wayland",
+      "配置"
+    ],
+    "date": "2026-12-08",
+    "updated": "2026-12-08",
+    "environment": "文档核对于 2026-12-08；本机 CLI 与运行中的合成器均为 niri 26.04-shorin（v26.04-493-g4109fc7c）。通用示例参考官方文档，不代表本站维护者的完整个人配置。",
+    "summary": "从配置文件位置、动作帮助和快捷键面板入手，理解 niri 的列与窗口操作；用短小的 KDL 示例说明语法检查、自动重载与排错顺序。",
+    "cover": "/blogs/niri-shortcuts-and-config/cover.svg",
+    "hidden": false,
+    "category": "Linux 桌面"
+  },
+  {
     "slug": "hexo-to-nextjs",
     "title": "从 Hexo 迁移到 Next.js：这个博客现在怎么写、怎么发布",
     "tags": [

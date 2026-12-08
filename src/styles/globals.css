@@ -152,7 +152,7 @@
 	}
 }
 @utility brand-btn {
-	@apply bg-brand btn-rounded flex items-center gap-2 border-[1.5px] px-4 py-2 text-sm font-medium text-white;
+	@apply bg-brand-ink btn-rounded flex items-center gap-2 border-[1.5px] px-4 py-2 text-sm font-medium text-white;
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
