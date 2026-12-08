@@ -42,20 +42,6 @@
 			"value": "/rss.xml",
 			"label": "RSS",
 			"order": 2
-		},
-		{
-			"id": "openlist",
-			"type": "link",
-			"value": "https://newzi.dpdns.org/",
-			"label": "OpenList",
-			"order": 3
-		},
-		{
-			"id": "image-host",
-			"type": "link",
-			"value": "https://kumamon.eu.org/login",
-			"label": "图床",
-			"order": 4
 		}
 	],
 	"clockShowSeconds": false,

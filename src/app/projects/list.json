@@ -1,5 +1,22 @@
 [
   {
+    "name": "我的网盘 · OpenList",
+    "year": 2026,
+    "description": "自己部署并维护的文件列表服务，用于集中管理和分享文件。基于 OpenList Worker，部署在 Cloudflare Workers。",
+    "image": "/blogs/openlist-on-cloudflare-workers/cover.webp",
+    "url": "https://newzi.dpdns.org/",
+    "github": "https://github.com/newzi23/OpenList-Worker-newzi",
+    "tags": ["自建服务", "网盘", "OpenList"]
+  },
+  {
+    "name": "我的图床",
+    "year": 2026,
+    "description": "自己部署并维护的图片托管服务，用于存放博客与日常分享的图片。上传图片需要登录。",
+    "image": "/images/avatar.png",
+    "url": "https://kumamon.eu.org/login",
+    "tags": ["自建服务", "图片托管", "登录使用"]
+  },
+  {
     "name": "new至 blog",
     "year": 2026,
     "description": "记录 Linux、自建服务与折腾过程的个人博客。基于 YYsuni 的开源项目定制，使用 Obsidian 写 Markdown，通过 GitHub 与 Vercel 发布；这里保存自己的文章、配置和界面调整。",

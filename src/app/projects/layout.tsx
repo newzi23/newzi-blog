@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import siteContent from '@/config/site-content.json'
 
-const title = '我的项目'
-const description = 'newzi 的项目与实践记录。'
+const title = '项目与服务'
+const description = 'newzi 自建服务的访问入口，以及项目源码与实践记录。'
 
 export const metadata: Metadata = {
 	title,
