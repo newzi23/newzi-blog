@@ -68,7 +68,6 @@ export default function NavCard() {
 	const center = useCenterStore()
 	const [show, setShow] = useState(false)
 	const { maxSM } = useSize()
-	const [hoveredIndex, setHoveredIndex] = useState<number>(0)
 	const { siteContent, cardStyles } = useConfigStore()
 	const styles = cardStyles.navCard
 	const hiCardStyles = cardStyles.hiCard
@@ -111,15 +110,6 @@ export default function NavCard() {
 		else return { width: styles.width, height: styles.height }
 	}, [form, styles, center.width])
 	const iconGap = Math.max(0, (size.width - 24 - 32 - list.length * itemHeight) / list.length)
-
-	useEffect(() => {
-		if (form === 'icons' && activeIndex !== undefined && hoveredIndex !== activeIndex) {
-			const timer = setTimeout(() => {
-				setHoveredIndex(activeIndex)
-			}, 1500)
-			return () => clearTimeout(timer)
-		}
-	}, [hoveredIndex, activeIndex, form])
 
 	if (maxSM || compactHome) position = { x: center.x - size.width / 2, y: 16 }
 
@@ -166,24 +156,24 @@ export default function NavCard() {
 									<motion.div
 										aria-hidden='true'
 										className='pointer-events-none absolute max-w-[230px] rounded-full border'
-										layoutId='nav-hover'
+										layoutId='nav-active'
 										initial={false}
 										animate={
 											form === 'icons'
 												? {
-														left: hoveredIndex * (itemHeight + iconGap) - extraSize,
+														left: (activeIndex ?? 0) * (itemHeight + iconGap) - extraSize,
 														top: -extraSize,
 														width: itemHeight + extraSize * 2,
 														height: 52 + extraSize * 2
 													}
-												: { top: hoveredIndex * (itemHeight + 8), left: 0, width: '100%', height: itemHeight }
+												: { top: (activeIndex ?? 0) * (itemHeight + 8), left: 0, width: '100%', height: itemHeight }
 										}
 										transition={{
 											type: 'spring',
 											stiffness: 400,
 											damping: 30
 										}}
-										style={{ backgroundImage: 'linear-gradient(to right bottom, var(--color-border) 60%, var(--color-card) 100%)' }}
+										style={{ opacity: activeIndex === undefined ? 0 : 1, backgroundImage: 'linear-gradient(to right bottom, var(--color-border) 60%, var(--color-card) 100%)' }}
 									/>
 
 									{list.map((item, index) => (
@@ -193,13 +183,11 @@ export default function NavCard() {
 											aria-label={item.label}
 											title={item.label}
 											aria-current={pathname === item.href ? 'page' : activeIndex === index ? 'location' : undefined}
-											className={cn('text-secondary text-md relative z-10 flex items-center gap-3 rounded-full px-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand', form === 'icons' && 'h-[52px] w-11 shrink-0 flex-col justify-center gap-1 p-0')}
-											onFocus={() => setHoveredIndex(index)}
-											onMouseEnter={() => setHoveredIndex(index)}>
+											className={cn('text-secondary text-md relative z-10 flex items-center gap-3 rounded-full px-5 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand', activeIndex !== index && 'hover:bg-white/30', form === 'icons' && 'h-[52px] w-11 shrink-0 flex-col justify-center gap-1 p-0')}>
 											<div aria-hidden='true' className={cn('relative flex h-7 w-7 items-center justify-center', form === 'icons' && 'h-5 w-5')}>
-												{hoveredIndex == index ? <item.iconActive className={cn('text-brand-ink absolute h-7 w-7', form === 'icons' && 'h-5 w-5')} /> : <item.icon className={cn('absolute h-7 w-7', form === 'icons' && 'h-5 w-5')} />}
+												{activeIndex === index ? <item.iconActive className={cn('text-brand-ink absolute h-7 w-7', form === 'icons' && 'h-5 w-5')} /> : <item.icon className={cn('absolute h-7 w-7', form === 'icons' && 'h-5 w-5')} />}
 											</div>
-											<span className={clsx(index == hoveredIndex && 'text-primary font-medium', form === 'icons' && 'text-[10px] leading-3')}>{form === 'icons' ? item.shortLabel : item.label}</span>
+											<span className={clsx(index === activeIndex && 'text-primary font-medium', form === 'icons' && 'text-[10px] leading-3')}>{form === 'icons' ? item.shortLabel : item.label}</span>
 										</Link>
 									))}
 								</div>
