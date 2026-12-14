@@ -1,7 +1,7 @@
 {
 	"meta": {
 		"title": "new至 blog",
-		"description": "newzi 的个人博客，记录折腾、Linux 与自建服务。",
+		"description": "记录 Arch Linux 与 niri 桌面配置、自建服务实践和博客维护过程。",
 		"username": "newzi"
 	},
 	"theme": {

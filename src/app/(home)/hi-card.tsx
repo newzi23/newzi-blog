@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useCenterStore } from '@/hooks/use-center'
 import Card from '@/components/card'
 import { useConfigStore } from './stores/config-store'
@@ -57,7 +58,9 @@ export default function HiCard() {
 				<h1 className='font-averia mt-3 text-2xl'>
 					{greeting} <br /> I'm <span className='text-linear text-[32px]'>{username}</span>
 				</h1>
-				<p className='text-secondary mx-auto mt-3 max-w-64 text-sm leading-relaxed'>记录 Arch Linux、niri 和自建服务的折腾过程。</p>
+				<p className='text-secondary mx-auto mt-3 max-w-64 text-sm leading-relaxed'>
+					想看：<Link href='/blog/niri-shortcuts-and-config' className='underline underline-offset-2'>桌面配置</Link> · <Link href='/blog/openlist-on-cloudflare-workers' className='underline underline-offset-2'>自建服务</Link> · <Link href='/blog/hexo-to-nextjs' className='underline underline-offset-2'>本站写作流程</Link>
+				</p>
 			</Card>
 		</HomeDraggableLayer>
 	)

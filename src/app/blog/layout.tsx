@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import siteContent from '@/config/site-content.json'
 
-const title = '近期文章'
+const title = '文章归档'
 const description = '浏览 newzi 的文章，记录 Linux、服务搭建与日常折腾。'
 
 export const metadata: Metadata = {

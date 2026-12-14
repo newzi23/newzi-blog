@@ -6,5 +6,13 @@
     "description": "本站原始设计与代码的作者。博客记录前端开发、图形交互、独立项目和学习笔记，项目展示与系列文章都值得参考。",
     "stars": 0,
     "status": "recent"
+  },
+  {
+    "name": "RuneByte Blog",
+    "avatar": "https://pan.0106010.xyz/file/openlist-Theme/1772014316776_icon.webp",
+    "url": "https://blog.mtcacg.top/",
+    "description": "TyrEamon 的个人博客，记录建站、部署、脚本工具、前端优化与各种折腾实践，适合查阅个人项目中的踩坑和改进记录。",
+    "stars": 0,
+    "status": "recent"
   }
 ]

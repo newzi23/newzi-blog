@@ -27,7 +27,7 @@ const list = [
 	{
 		icon: ScrollOutlineSVG,
 		iconActive: ScrollFilledSVG,
-		label: '近期文章',
+		label: '文章归档',
 		shortLabel: '文章',
 		href: '/blog'
 	},
@@ -55,7 +55,7 @@ const list = [
 	{
 		icon: WebsiteOutlineSVG,
 		iconActive: WebsiteFilledSVG,
-		label: '优秀博客',
+		label: '博客推荐',
 		shortLabel: '博客',
 		href: '/bloggers'
 	}

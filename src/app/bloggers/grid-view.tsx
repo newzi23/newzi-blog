@@ -38,7 +38,7 @@ export default function GridView({ bloggers, isEditMode = false, onUpdate, onDel
 	return (
 		<div className='mx-auto w-full max-w-7xl px-6 pt-28 pb-12'>
 			<header className='mx-auto mb-8 max-w-2xl text-center'>
-				<h1 className='text-primary text-2xl font-semibold'>优秀博客</h1>
+				<h1 className='text-primary text-2xl font-semibold'>博客推荐</h1>
 				<p className='text-secondary mt-3 text-sm leading-relaxed'>从本站原作者开始，逐步整理值得阅读的个人博客与推荐理由。</p>
 			</header>
 			<div className='mb-8 space-y-4'>

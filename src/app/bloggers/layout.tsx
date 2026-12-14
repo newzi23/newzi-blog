@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import siteContent from '@/config/site-content.json'
 
-const title = '优秀博客'
-const description = '发现值得阅读的个人博客与朋友们的网站。'
+const title = '博客推荐'
+const description = '个人整理的博客推荐与阅读理由，从本站原作者开始逐步收录。'
 
 export const metadata: Metadata = {
 	title,
